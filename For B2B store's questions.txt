@@ -1,0 +1,45 @@
+For B2B store's questions
+
+1) What is segment in Shopify?
+2) What are companies in a B2B (Business-to-Business) context, and how are they managed?
+3) What are catalogs, and how are they used for organizing products in a B2B setup?
+4) How can I offer a 20% discount for wholesale customers in a B2B setting?
+5) What is the difference between the "Classic" customer account type and the "New" customer account type in Shopify?
+6) How can I create and manage customer groups for better segmentation?
+7) How can I integrate pricing rules and discounts for different customer tiers (e.g., wholesale vs. retail) on my Shopify store?
+8) How can we show different shipping options for wholesale and retail customers?
+9)What is Shipping?
+
+1-Ans) 
+Customer segments are dynamic, rule-based customer lists that let you group together customers who have similar characteristics.
+
+2-Ans)
+In a B2B (Business-to-Business) context, companies provide products or services directly to other businesses rather than to individual consumers.
+
+Types of B2B Companies:
+Manufacturers: Produce goods that are sold to wholesalers or retailers.
+Wholesalers: Buy products in bulk and sell them to retailers or other businesses.
+Service Providers: Offer services like consulting, logistics, or IT support to other businesses.
+Software Companies: Provide software solutions tailored for business operations.
+Distributors: Act as middlemen, distributing products from manufacturers to businesses.
+Raw Material Suppliers: Supply essential materials needed for production
+
+Managing B2B Companies on Shopify:
+Customer Accounts:
+Wholesale Pricing:
+Custom Checkout Processes:
+Product Catalog Management:
+Third-Party Apps and Integrations
+Sales and Marketing Tools:	
+Inventory Management:
+
+3-Ans) In a B2B setup on Shopify, catalogs refer to organized collections of products that businesses use to display and manage their offerings. Catalogs help streamline the purchasing process for business clients and can be tailored to specific audiences or needs.
+
+5-Ans) refrene- https://www.froonze.com/blog/shopify-new-accounts-vs-classic-accounts
+ https://help.shopify.com/en/manual/customers/customer-accounts
+Classic customer accounts:
+New customer accounts:
+
+6-Ans)
+
+

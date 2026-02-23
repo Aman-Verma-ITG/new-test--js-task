@@ -1,0 +1,14 @@
+.custom-meta-field-class{
+    position:relative;
+  }
+  .custom-meta-field-class a{
+    display:block;
+  }
+  .custom-meta-field-class a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+  }

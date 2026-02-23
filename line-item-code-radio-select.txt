@@ -1,0 +1,75 @@
+ {%- when 'line_item' -%}
+                <div class="product-form__input-custom-line-item">
+                  <label class="form__label" for="property1">
+                    <p>{{ block.settings['input-label'] }}</p>
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="500"
+                    form="{{ product_form_id }}"
+                    id="property1"
+                    name="properties[propery 1]"
+                  >
+                </div>
+
+              {%- when 'line_item_date' -%}
+                <div class="product-form__input-custom-line-item">
+                  <label class="form__label" for="property2">
+                    <p>{{ block.settings['date-label'] }}</p>
+                  </label>
+                  <input
+                    type="date"
+                    placeholder="mm/dd/yyyy"
+                    class="date-line-item icon-rtl date-input"
+                    form="{{ product_form_id }}"
+                    id="property2"
+                    name="properties[propery 2]"
+                  >
+                </div>
+
+              {%- when 'line_item_select' -%}
+                <div class="product-form__input-custom-line-item">
+                  <label class="form__label" for="property3">
+                    <p>{{ block.settings['select-label'] }}</p>
+                  </label>
+                  <select
+                    class="select-line-item icon-ltf"
+                    form="{{ product_form_id }}"
+                    id="property3"
+                    name="properties[property3]"
+                  >
+                    <option value="Select">Select</option>
+                    <option value="a">Option A</option>
+                    <option value="b">Option B</option>
+                    <option value="c">Option C</option>
+                  </select>
+                </div>
+
+              {% when 'radio-option' %}
+              <div class="product-form__input-custom-line-item">
+                  <label class="form__label" for="radio_option">
+                    <p>{{ block.settings['radio-label'] }}</p>
+                  </label>
+                  <div class="radio-buttons">
+                    <input
+                      type="radio"
+                      form="{{ product_form_id }}"
+                      id="radio_option1"
+                      name="properties[Radio Option]"
+                      value="{{ block.settings['radio-label1'] }}"
+                      class="hidden-radio"
+                      checked="true"
+                    >
+                    <label for="radio_option1" class="radio-label-custom radio-label-custom-one">{{ block.settings['radio-label1'] }}</label>
+
+                    <input
+                      type="radio"
+                      form="{{ product_form_id }}"
+                      id="radio_option2"
+                      name="properties[Radio Option]"
+                      value="{{ block.settings['radio-label2'] }}"
+                      class="hidden-radio"
+                    >
+                    <label for="radio_option2" class="radio-label-custom">{{ block.settings['radio-label2'] }}</label>
+                  </div>
+                </div>

@@ -1,0 +1,71 @@
+  
+  <!-- delivery task start -->
+  
+  
+  <p style="padding:0 5rem;"> 
+  Get Delivery on <strong><span id="deliveryDate"></span></strong>
+</p>
+<script>
+function delivery(){
+    var deliveryDate = new Date();
+  console.log(deliveryDate.getDate())
+    deliveryDate.setDate(deliveryDate.getDate() + 5); 
+      
+    var currentDayOfWeek = deliveryDate.getDay();
+  
+    var currentHour = deliveryDate.getHours();
+
+    function adjustDeliveryDate() {
+        switch(currentDayOfWeek) {
+            case 0:
+                if (currentHour >= 13) {
+                    deliveryDate.setDate(deliveryDate.getDate() + 1); 
+                }
+               else{
+                    deliveryDate.setDate(deliveryDate.getDate() - 1);
+                }
+                break;
+            case 1:
+                if (currentHour >= 13) {
+                    deliveryDate.setDate(deliveryDate.getDate() + 1);
+                }
+                break;
+            case 2:
+                if (currentHour >= 13) {
+                    deliveryDate.setDate(deliveryDate.getDate() + 1);
+                }
+                break;
+            case 3: 
+                if (currentHour >= 13) {
+                    deliveryDate.setDate(deliveryDate.getDate() + 1); 
+                }
+                break;
+            case 4:
+                if (currentHour >= 13) {
+                    deliveryDate.setDate(deliveryDate.getDate() + 1); 
+                }
+                break;
+            case 5: 
+                if (currentHour >= 13) {
+                    deliveryDate.setDate(deliveryDate.getDate() + 3); 
+                }
+                break;
+            case 6: 
+                if (currentHour >= 13) {
+                    deliveryDate.setDate(deliveryDate.getDate() + 2); 
+                }
+                break;
+        }
+    }
+
+    adjustDeliveryDate();
+    var options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById('deliveryDate').innerHTML = deliveryDate.toLocaleDateString('en-US', options);
+  console.log(deliveryDate);
+}
+
+delivery(); 
+setInterval(delivery, 1000);
+</script>
+
+<!-- delivery task end -->

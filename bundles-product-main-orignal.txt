@@ -1,0 +1,124 @@
+liquid --->
+
+   <!-- bundles -->
+                {% when 'product_bundles' %}
+                  <div class="custom-product-bundles-main">
+                    {% assign productbundles = product.metafields.custom.bundle_product.value %}
+                    <h3>{{ block.settings.product_bndl_heading }}</h3>
+                    {% for probundles in productbundles %}
+                      {% if probundles != blank %}
+                        <div class="input-title-wrapper checkbox-wrapper-2">
+                          <!-- <div class="checkbox-wrapper-2">
+                            <input type="checkbox" class="sc-gJwTLC ikxBAC">
+                          </div> -->
+                          <input
+                              type="checkbox"
+                              class="bundels-id-cust sc-gJwTLC ikxBAC"
+                             value="1" min="1"
+                              data-product-id="{{ probundles.selected_or_first_available_variant.id }}"
+                              id="{{ probundles.selected_or_first_available_variant.id }}"
+                            >
+                            <label for="{{ probundles.selected_or_first_available_variant.id }}"
+                              ><strong>{{ probundles.title }}</strong>
+                            </label>
+                         
+                        </div>
+                        <div class="custom-meta-field-class">
+                          {% render 'product-variant-picker',
+                            product: probundles,
+                            block: block,
+                            product_form_id: product_form_id
+                          %}
+                        </div>
+                      {% endif %}
+                    {% endfor %}
+                  </div>
+
+
+
+
+block schema ->      
+
+ {
+      "type":"product_bundles",
+      "name":"Product Bundles",
+      "settings": [
+        {
+          "type":"text",
+          "id":"product_bndl_heading",
+          "label":"heading"
+        },
+        {
+          "type": "select",
+          "id": "picker_type",
+          "options": [
+            {
+              "value": "dropdown",
+              "label": "t:sections.featured-product.blocks.variant_picker.settings.picker_type.options__1.label"
+            },
+            {
+              "value": "button",
+              "label": "t:sections.featured-product.blocks.variant_picker.settings.picker_type.options__2.label"
+            }
+          ],
+          "default": "button",
+          "label": "t:sections.featured-product.blocks.variant_picker.settings.picker_type.label"
+        },
+        {
+          "id": "swatch_shape",
+          "label": "t:sections.featured-product.blocks.variant_picker.settings.swatch_shape.label",
+          "type": "select",
+          "info": "t:sections.featured-product.blocks.variant_picker.settings.swatch_shape.info",
+          "options": [
+            {
+              "value": "circle",
+              "label": "t:sections.featured-product.blocks.variant_picker.settings.swatch_shape.options__1.label"
+            },
+            {
+              "value": "square",
+              "label": "t:sections.featured-product.blocks.variant_picker.settings.swatch_shape.options__2.label"
+            },
+            {
+              "value": "none",
+              "label": "t:sections.main-product.blocks.variant_picker.settings.swatch_shape.options__3.label"
+            }
+          ],
+          "default": "circle"
+        }
+     ]
+    },
+
+
+
+
+
+jacascript --> 
+
+$(document).ready(function () {
+  $(".cstm_add_to_cart").on("click", function () {
+    var value = [];
+    $(".bundels-id-cust:checked").each(function () {
+      var productId = $(this).data("product-id");
+      var qty = $("#quantity_" + productId).val();
+      value.push({
+        id: productId,
+        quantity: qty,
+      });
+    });
+
+    $.ajax({
+      type: "POST",
+      url: "/cart/add.js",
+      data: JSON.stringify({ items: value }),
+      contentType: "application/json",
+      dataType: "json",
+      success: function (response) {
+        window.location = "/cart";
+        console.log("Item added to cart successfull:", response);
+      },
+      error: function (xhr, status, error) {
+        console.error("Error adding item to cart:", error);
+      },
+    });
+  });
+});

@@ -1,0 +1,79 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="left">
+            <div class="navbar" id="nav-id" draggable="true" ondragstart="drag(event)">
+                <div class="logo-wrapper">
+                    <img src="./th.jpg" alt="" class="image-logo secondImg" draggable="true" ondragstart="drag(event)">
+                </div>
+                <div class="services-outer">
+                    <ul>
+                        <li><a href="">Home</a></li>
+                        <li><a href="">Blog</a></li>
+                        <li><a href="">About Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-wapper" id="wrapper-id" draggable="true" ondragstart="drag(event)">
+                <div class="image-content-wrapper" id="image-id-wrapper" draggable="true" ondragstart="drag(event)">
+                    <img src="./img4.avif " alt=""id="image-id-inner" class="img-content secondImg" draggable="true" ondragstart="drag(event)">
+                </div>
+                <div class="content-wrapper-right" id="content-right" draggable="true" ondragstart="drag(event)">
+                    <h2 class="head-content">
+                        Discover Innovative Ways To Decorates
+                    </h2>
+                    <p class="para-content">We provide unmatched quality, comfort, and style for property owners
+                        across the country. Our experts combine form and function
+                        in bringing your vision to life. Create a room in your own style with our collection and make
+                        your
+                        property a reflection of you and what you love.
+                    </p>
+                </div>
+            </div>
+            <div class="card-outer" id="card-outer-id"  draggable="true" ondragstart="drag(event)"> 
+                <div class="card" id="card-1"  draggable="true" ondragstart="drag(event)">
+                    <div class="image secondImg"></div>
+                            <div class="content">
+                                <h1>Fast payment methods</h1>
+                                <p>Reduce the potential for overextending credit</p>
+                                <a class="card-tag tag-news" href='#' target="_blank">Read More</a>
+                            </div>`
+                </div>  
+                <div class="card" id="card-1"  draggable="true" ondragstart="drag(event)">
+                    <div class="image"></div>
+                            <div class="content">
+                                <h1>Innovative content marketing</h1>
+                                <p>Reduce the potential for overextending credit</p>
+                                <a class="card-tag tag-news" href='#' target="_blank">Read More</a>
+                            </div>`
+                </div>
+            </div>
+            <div class="copyright" id="copyright-id" draggable="true" ondragstart="drag(event)">copyright @2024 All rights Reserved</div>
+
+        </div>
+        
+        <div class="right" ondrop="drop(event)" ondragover="allowDrop(event)">
+            <!-- <input type="file" id="fileInput" accept="image/*"> -->
+          
+        </div>
+         
+    </div>
+    <div>
+        <button class="btn">Print</button>
+    </div>
+    <script src="./app.js"></script>
+</body>
+
+</html>

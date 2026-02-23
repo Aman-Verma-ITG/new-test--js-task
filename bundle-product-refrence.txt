@@ -1,0 +1,117 @@
+<div class="bundle-cart">
+  <div class="page-width">
+
+    <div class="product-title">
+        <h1>{{ section.settings.bundle-cart-title }}</h1>
+    </div>
+
+ {%- assign collection = collections[section.settings.bundle-cart-collection] -%}
+   <div class="product-bundle-main"> 
+   {% for product in collection.products limit: 8 %}
+       <div class="product-bundle">
+           <a href="{{ product.url }}">
+              {% if product.featured_image != blank %}
+                  <img src="{{ product.featured_image | img_url:'master' }}" alt="{{ product.title }}" class="bundle-featured-image">
+              {% endif %}
+             </a>
+
+               <h2>{{ product.title }}</h2>
+              
+            <input type="checkbox" id="product-{{ product.id }}" class="bundle-checkbox" data-product-id="{{ product.first_available_variant.id }}">
+            <label for="product-{{ product.id }}"> Check product</label>
+         
+            <div class="qtydiv">
+            <div class="toybox">
+              <span class="btnqty qtyminus icon icon-minus">-</span>
+              <input type="text" id="quantity_{{ product.first_available_variant.id }}" name="quantity" value="1" min="1" class="quantity-selector quantity-input" readonly="">
+            <span class="btnqty qtyplus icon icon-plus">+</span>
+          </div>
+        </div>
+             
+       </div>
+     
+   {% endfor %}
+   </div>
+
+      <div class="bundle-add-to-cart">
+         <input type="submit" value="ITEMS ADD TO CART"  class="bundle-add-to-cart-button"/> 
+      </div>
+        
+  </div>
+</div>
+
+{% schema %}
+  {
+    "name": "Custom Bundle cart",
+    "settings": [
+      {
+        "type": "text",
+        "id": "bundle-cart-title",
+        "label": "Heading",
+        "default": "Featured collection"
+      },
+      {
+        "type": "collection",
+        "id": "bundle-cart-collection",
+        "label": "Collection"
+      }
+    ],
+    "presets": [
+      {
+        "name": "custom-bundle-cart",
+      }
+    ]
+  }
+{% endschema %}
+
+
+/*Javavscript start*/
+
+
+$(document).ready(function() {
+    $('.qtybox .btnqty').on('click', function(){
+  var qty = parseInt($(this).parent('.qtybox').find('.quantity-input').val());
+  if($(this).hasClass('qtyplus')) {
+    qty++;
+  }else {
+    if(qty > 1) {
+      qty--;
+    }
+  }
+  qty = (isNaN(qty))?1:qty;
+  $(this).parent('.qtybox').find('.quantity-input').val(qty);
+}); 
+
+
+$('.bundle-add-to-cart-button').on('click', function() {
+    var value = [];
+
+   $('.bundle-checkbox:checked').each(function() {
+            var productId = $(this).data('product-id');
+            var qty = $('#quantity_' + productId).val();
+            value.push({
+                id: productId,
+                quantity: qty
+            });
+      });
+  
+    $.ajax({
+        type: 'POST',
+        url: '/cart/add.js',
+        data: JSON.stringify({ items: value }),
+        contentType: 'application/json',
+        dataType: 'json',
+        success: function(response) {
+            window.location = "/cart";
+            console.log('Item added to cart successfull:', response);
+        },
+        error: function(xhr, status, error) {
+            console.error('Error adding item to cart:', error);
+        }
+    });
+});
+
+});
+	
+
+/*Javascript ends*/

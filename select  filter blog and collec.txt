@@ -1,0 +1,86 @@
+select css + filter blog and collection --
+
+######### blog 
+ <div class="custom-heading-option-wrapper">
+    <h1 class="title--primary{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+        <a href="/blogs/{{ blog.title | handle }}">
+            <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
+            {{ blog.title | escape }}
+        </a>
+    </h1>
+    <select name="blog_filter" id="blog_filter">
+        <option {% unless current_tags %}selected="selected"{% endunless %} value="/blogs/{{ blog.title | handle }}">View All</option>
+        {% for tag in blog.tags %}
+            {% unless tag contains 'meta-related-blog-' %}
+                <option {% if current_tags contains tag %}selected="selected"{% endif %} value="/blogs/{{ blog.handle }}/tagged/{{ tag | handleize }}">{{ tag }}</option>
+            {% endunless %}
+        {% endfor %}
+    </select>
+</div>
+
+
+
+########## collection 
+
+<div class="custom-heading-option-wrapper">
+      <h1 class="collection-hero__title">
+        <a href="{% if collection.handle == "all" %}/collections/all{% else %}{{ collection.url }}{% endif %}">
+        <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
+        {{- collection.title | escape -}}
+           </a>
+      </h1>
+         
+     {% comment %}  {% assign tag_count = collection.all_tags | size %}
+        {% if tag_count >= tag_threshold %}style="display:block"{% endif %}
+           {% if settings.collection_tags %}  {% endif %}
+     {% endcomment %}
+    
+      <select name="tag_filter" id="tag_filter" >
+        <option {% unless current_tags %}selected="selected"{% endunless %} value="{% if collection.handle == "all" %}/collections/all{% else %}{{ collection.url }}{% endif %}">View All</option>
+        {% for tag in collection.all_tags %}
+          {% unless tag contains 'meta-related-collection-' %}
+            <option {% if current_tags contains tag %}selected="selected"{% endif %} value="/collections/{% if collection.handle != blank %}{{ collection.handle }}{% else %}all{% endif %}/{{ tag | handleize }}">{{ tag }}</option>
+          {% endunless %}
+        {% endfor %}
+      </select>
+     
+   
+        
+      </div>
+
+
+
+####################js
+ $('#tag_filter').change(function() { 
+   window.location = $('#tag_filter option:selected').val(); 
+ });  
+  $('#blog_filter').change(function() { 
+   window.location = $('#blog_filter option:selected').val(); 
+ }); 
+
+
+
+##########################cssss
+
+.custom-main-blog .custom-heading-option-wrapper select {
+  border: 1px solid #ccc;
+  padding: 9px;
+  outline: none;
+  border-radius: 2px;
+  /* font: 13px HelveticaNeue-Light, Helvetica Neue Light, Helvetica Neue,
+    Helvetica, Arial, sans-serif; */
+  color: #555;
+  width: 200px;
+  display: block;
+  appearance: none;
+}
+.custom-main-blog .custom-heading-option-wrapper select {
+  background: #f9f9f9
+    url(https://cdn.shopify.com/s/files/1/0889/2655/2381/files/select.png?v=1724745446)
+    no-repeat right center;
+  cursor: pointer;
+  -webkit-padding-end: 30px;
+}
+.custom-main-blog .custom-heading-option-wrapper select:focus-visible {
+  box-shadow: none;
+}

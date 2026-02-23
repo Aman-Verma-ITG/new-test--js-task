@@ -1,0 +1,47 @@
+*******js****
+
+   const formData = new FormData(this.form);   //Add After this in product-form.js
+        // if (document.querySelector(".custom-meta-field-class")) {
+        //   var meta_id = document
+        //     .querySelector(".custom-meta-field-class")
+        //     .getAttribute("data-metaproduct-id");
+        //   console.log(meta_id);
+        //   formData.set("items[0][id]", meta_id);
+        //   formData.set("items[0][quantity]", 1);
+        // }
+
+        if (document.querySelector(".custom-meta-field-class")) {
+          var checkboxes = document.querySelectorAll('.bundels-id-cust');
+          let meta_id_counter = 0;
+          checkboxes.forEach(function(checkbox) {
+            if (checkbox.checked) {
+              var meta_id = checkbox.getAttribute("data-metaproduct-id");
+              formData.set("items[" + meta_id_counter + "][id]", meta_id);
+              formData.set("items[" + meta_id_counter + "][quantity]", 1);
+              meta_id_counter++;
+            }
+          }); 
+        }
+
+
+*****Liquid *****
+
+ {% assign productbundles =  product.metafields.custom.bundles_products_list.value %}
+                  {% for probundles in productbundles %}
+                  {% if probundles != blank %}
+                  <input type="checkbox" class="bundels-id-cust" data-metaproduct-id="{{ probundles.selected_or_first_available_variant.id }}" >
+                  <div class="custom-meta-field-class">
+                     <label for="{{ probundles.selected_or_first_available_variant.id }}">{{ probundles.title }}</label>
+                    {% if probundles.featured_image != blank %}
+                      <img src="{{ probundles.featured_image | img_url:'' }}">
+                    {% endif %}
+                    <del>{{ probundles.compare_at_price | money_with_currency }}</del>
+                    {% if probundles.price != blank %}
+                      <h4>
+                        <strong>{{ probundles.price | money_with_currency }}</strong>
+                      </h4>
+                      <a href="{{ probundles.url }}"></a>
+                    {% endif %}
+                  </div>
+                  {% endif %}
+                  {% endfor %}

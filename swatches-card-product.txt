@@ -1,0 +1,127 @@
+/////////
+Swatches on  card product 
+
+ {% if enable_swatches %}
+              <div class="wrapper-swatches">
+                {% if card_product.options_by_name.Color %}
+                  <label class="variants">
+                    <ul class="prod_variants">
+                      {% assign max_visible = 5 %}
+                      {% assign hidden_count = 0 %}
+
+                      {% for color_option in card_product.options_by_name.Color.values %}
+                        {%- liquid
+                          assign swatch_file_extension = 'png'
+                          assign cdn_base_url = 'https://cdn.shopify.com/s/files/1/0002/6401/1838/files/'
+                          assign color_file_name = color_option | handle | append: '.' | append: swatch_file_extension
+                          assign color_image = cdn_base_url | append: color_file_name
+                        -%}
+
+                        {% if forloop.index <= max_visible %}
+                          <li class="prod_variant">
+                            <span
+                              class="dot"
+                              style="background-color:{{ color_option }}; background-image: url({{ color_image }})"
+                             data-imageVariant ="https://klassyshop.com/cdn/shop/{{ card_product.variants | where: 'option1', color_option | map: 'image' | first }}" 
+                            >
+                            </span>
+                          </li>
+                        {% else %}
+                          {% assign hidden_count = hidden_count | plus: 1 %}
+                        {% endif %}
+                      {% endfor %}
+
+                      {% if hidden_count > 0 %}
+                        <li class="prod_variant more-count">
+                          <a href="{{ card_product.url }}" class="light_text"> +{{ hidden_count }}</a>
+                        </li>
+                      {% endif %}
+                    </ul>
+                  </label>
+                {% endif %}
+              </div>
+            {% endif %}
+
+
+
+
+////////////////////js 
+
+
+/*
+document.addEventListener("DOMContentLoaded", function () {
+    let mainCard = document.querySelectorAll('.card');
+    mainCard?.forEach((index)=>{
+      let variantArr = index.querySelectorAll('.prod_variant');
+      let productImage = index.querySelector('.media img');
+      variantArr?.forEach((variant)=>{
+        variant.addEventListener('click',function(){
+          let variantAttr = this.querySelector("[data-imageVariant]");
+            let variantImageUrl = variantAttr.getAttribute("data-imageVariant");
+          if(variantAttr){
+            console.log(variantImageUrl);
+            productImage.src = variantImageUrl;
+            let baseUrl = variantImageUrl.split("?")[0]; 
+            let srcSetSizes = [165, 360, 533, 720, 940, 1066, 2130]; 
+            let newSrcSet = srcSetSizes.map(size => 
+                `${baseUrl}?width=${size} ${size}w`
+            ).join(", ");
+            productImage.setAttribute("srcset", newSrcSet);
+          }
+          console.log("click");
+        });
+      })
+   })
+});*/
+
+
+
+
+
+document.addEventListener("DOMContentLoaded", function () {
+    let mainCards = document.querySelectorAll('.card');
+    let collectionPage = document.querySelector('.itg-collection');
+
+    if (collectionPage) {
+        mainCards.forEach((card) => {
+            let variantArr = card.querySelectorAll('.prod_variant');
+            let productImage = card.querySelector('.media img');
+
+            // Function to update active class
+            function updateActiveVariant(selectedVariant) {
+                variantArr.forEach(variant => variant.classList.remove("active"));
+                selectedVariant.classList.add("active");
+            }
+
+            // Set default active variant based on the current product image
+            let currentImageSrc = productImage.src.split("?")[0];
+            variantArr.forEach(variant => {
+                let variantAttr = variant.querySelector("[data-imageVariant]");
+                if (variantAttr && variantAttr.getAttribute("data-imageVariant").split("?")[0] === currentImageSrc) {
+                    variant.classList.add("active");
+                }
+            });
+
+            // Add event listener to each variant
+            variantArr.forEach((variant) => {
+                variant.addEventListener('click', function () {
+                    let variantAttr = this.querySelector("[data-imageVariant]");
+                    if (variantAttr) {
+                        let variantImageUrl = variantAttr.getAttribute("data-imageVariant");
+                        productImage.src = variantImageUrl;
+
+                        let baseUrl = variantImageUrl.split("?")[0]; 
+                        let srcSetSizes = [165, 360, 533, 720, 940, 1066, 2130]; 
+                        let newSrcSet = srcSetSizes.map(size => 
+                            `${baseUrl}?width=${size} ${size}w`
+                        ).join(", ");
+                        productImage.setAttribute("srcset", newSrcSet);
+
+                        // Update active class
+                        updateActiveVariant(this);
+                    }
+                });
+            });
+        });
+    }
+});
